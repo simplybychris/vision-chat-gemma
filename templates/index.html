@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ollama Vision Chat</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- ── Sidebar ─────────────────────────────── -->
+  <aside id="sidebar">
+
+    <div class="sidebar-logo">
+      <span class="logo-icon">🥷</span>
+      <span class="logo-text">Ninja Chat</span>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="field-label" for="model-select">Model</label>
+      <select id="model-select" class="select">
+        <option value="">Ładowanie...</option>
+      </select>
+      <div id="vision-badge" class="badge badge-vision hidden">vision ✓</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div id="conn-status" class="status-row">
+        <span class="status-dot"></span>
+        <span class="status-text">Sprawdzanie połączenia…</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="toggle-row" for="json-mode">
+        <input type="checkbox" id="json-mode" class="toggle-input">
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Tryb JSON</span>
+      </label>
+      <p class="hint-text">
+        Wymusza odpowiedź jako JSON — idealne do analizy obrazów.
+        Działa najlepiej z modelem vision + wgranym zdjęciem.
+      </p>
+    </div>
+
+    <div class="sidebar-section">
+      <label class="toggle-row" for="think-mode">
+        <input type="checkbox" id="think-mode" class="toggle-input">
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Thinking</span>
+      </label>
+      <p class="hint-text">
+        Gemma 4 analizuje problem przed odpowiedzią — wolniej,
+        ale dokładniej. Wyłącz dla szybkich pytań i ekstrakcji danych.
+      </p>
+    </div>
+
+    <div id="install-hint" class="install-hint hidden">
+      <div class="install-hint-title">⚠ Model nie znaleziony</div>
+      <div class="install-hint-body">
+        Zainstaluj model poleceniem:
+        <code id="install-cmd">ollama pull gemma4:e4b</code>
+        <button class="copy-btn" onclick="copyInstallCmd()">Kopiuj</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section sidebar-footer">
+      <button id="clear-chat-btn" class="btn-ghost">Wyczyść czat</button>
+      <p class="hint-text">
+        <strong style="color:#a1a1aa">Modele z vision:</strong><br>
+        gemma4:e4b · llava:7b<br>
+        moondream · llava-phi3<br>
+        qwen2-vl · pixtral
+      </p>
+    </div>
+
+  </aside>
+
+  <!-- ── Chat main ───────────────────────────── -->
+  <main id="chat-main">
+
+    <div id="messages" class="messages">
+      <!-- wypełniane przez app.js -->
+    </div>
+
+    <!-- Podgląd wgranego zdjęcia -->
+    <div id="image-preview-bar" class="image-preview-bar hidden">
+      <img id="preview-thumb" alt="Zdjęcie do analizy">
+      <span class="preview-label">Zdjęcie zostanie wysłane z następną wiadomością</span>
+      <button id="clear-image-btn" class="clear-image-btn" title="Usuń zdjęcie">✕</button>
+    </div>
+
+    <!-- Pasek wejściowy -->
+    <div class="input-bar">
+
+      <label class="attach-btn" for="image-input" title="Wgraj zdjęcie (vision)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586
+               a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6
+               a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+      </label>
+      <input type="file" id="image-input" accept="image/*" class="sr-only">
+
+      <textarea
+        id="user-input"
+        rows="1"
+        placeholder="Napisz wiadomość lub wgraj zdjęcie… (Enter = wyślij, Shift+Enter = nowa linia)"
+      ></textarea>
+
+      <button id="send-btn" class="send-btn" title="Wyślij">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+        </svg>
+      </button>
+
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
